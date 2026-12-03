@@ -112,7 +112,7 @@ struct TrackCard: View {
 }
 
 /// 专辑/歌手/歌单卡片：点 OK 进详情列表
-struct DetailCard<Header: Hashable>: View {
+struct DetailCard: View {
     @EnvironmentObject var session: SessionStore
     let kind: String          // album / artist / playlist
     let guid: String

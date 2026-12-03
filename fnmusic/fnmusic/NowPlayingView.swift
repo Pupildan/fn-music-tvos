@@ -65,19 +65,13 @@ struct NowPlayingView: View {
 
     // 封面模糊背景
     private var backdrop: some View {
-        Group {
-            if let url = FnApi.coverURL(coverId: player.current?.coverId ?? "") {
-                RemoteCover(url: url)
-            } else {
-                Rectangle().fill(Color(white: 0.1))
-            }
-        }
-        .frame(width: 900, height: 900)
-        .blur(radius: 60)
-        .opacity(0.35)
-        .scaleEffect(1.3)
-        .ignoresSafeArea()
-        .background(Color.black)
+        CoverImage(coverId: player.current?.coverId ?? "", cornerRadius: 0)
+            .frame(width: 900, height: 900)
+            .blur(radius: 60)
+            .opacity(0.35)
+            .scaleEffect(1.3)
+            .ignoresSafeArea()
+            .background(Color.black)
     }
 
     private var progressBar: some View {

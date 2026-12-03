@@ -1,38 +1,36 @@
 import SwiftUI
-import Combine
+import UIKit
 
 /// 封面图加载器。
-/// NAS 的封面接口需要 music-token Cookie，系统 ImageLoading 默认带 HTTPCookieStorage，
-/// 登录后 Cookie 已就位，所以直接用 AsyncImage 的 url 即可；这里额外做内存缓存。
-final class CoverCache: NSObject, ObservableObject {
+/// NAS 的封面接口需要 music-token Cookie，这里手动带上 Cookie 头请求，并做内存缓存 + 去重。
+@MainActor
+final class CoverCache: ObservableObject {
     static let shared = CoverCache()
     private let cache = NSCache<NSURL, UIImage>()
-    private var inflight = [NSURL: PassthroughSubject<UIImage, Never>()]()
+    private var tasks = [NSURL: Task<UIImage?, Never>]()
 
-    func image(for url: URL) -> AnyPublisher<UIImage, Never> {
-        if let hit = cache.object(forKey: url as NSURL) {
-            return Just(hit).eraseToAnyPublisher()
+    private init() { cache.countLimit = 400 }
+
+    func image(for url: URL) async -> UIImage? {
+        let key = url as NSURL
+        if let hit = cache.object(forKey: key) { return hit }
+        if let running = tasks[key] { return await running.value }
+        let task = Task<UIImage?, Never> {
+            var req = URLRequest(url: url)
+            req.setValue("fnmusic-tvos/1.0", forHTTPHeaderField: "User-Agent")
+            if let token = FnApi.shared.token, !token.isEmpty {
+                req.setValue("music-token=\(FnApi.enc(token))", forHTTPHeaderField: "Cookie")
+            }
+            guard let (data, resp) = try? await URLSession.shared.data(for: req),
+                  (resp as? HTTPURLResponse)?.statusCode == 200,
+                  let img = UIImage(data: data) else { return nil }
+            return img
         }
-        if let sub = inflight[url as NSURL] {
-            return sub.eraseToAnyPublisher()
-        }
-        let sub = PassthroughSubject<UIImage, Never>()
-        inflight[url as NSURL] = sub
-        var req = URLRequest(url: url)
-        req.setValue("fnmusic-tvos/1.0", forHTTPHeaderField: "User-Agent")
-        if let token = FnApi.shared.token, !token.isEmpty {
-            req.setValue("music-token=\(FnApi.enc(token))", forHTTPHeaderField: "Cookie")
-        }
-        let task = URLSession.shared.dataTask(with: req) { [weak self] data, resp, _ in
-            defer { self?.inflight.removeValue(forKey: url as NSURL) }
-            guard let http = resp as? HTTPURLResponse, http.statusCode == 200,
-                  let data = data, let img = UIImage(data: data) else { return }
-            self?.cache.setObject(img, forKey: url as NSURL)
-            sub.send(img)
-            sub.send(completion: .finished)
-        }
-        task.resume()
-        return sub.eraseToAnyPublisher()
+        tasks[key] = task
+        let img = await task.value
+        tasks.removeValue(forKey: key)
+        if let img = img { cache.setObject(img, forKey: key) }
+        return img
     }
 }
 
@@ -40,10 +38,19 @@ final class CoverCache: NSObject, ObservableObject {
 struct CoverImage: View {
     let coverId: String
     var cornerRadius: CGFloat = 8
+    @State private var image: UIImage?
     var body: some View {
         Group {
             if let url = FnApi.coverURL(coverId: coverId) {
-                RemoteCover(url: url)
+                ZStack {
+                    Rectangle().fill(Color(white: 0.16))
+                    if let img = image {
+                        Image(uiImage: img).resizable().aspectRatio(1, contentMode: .fill)
+                    } else {
+                        ProgressView().progressViewStyle(.circular)
+                    }
+                }
+                .task(id: url) { image = await CoverCache.shared.image(for: url) }
             } else {
                 placeholder
             }
@@ -58,40 +65,6 @@ struct CoverImage: View {
             Image(systemName: "music.note").font(.system(size: 40)).foregroundColor(.white.opacity(0.35))
         }
     }
-}
-
-struct RemoteCover: View {
-    let url: URL
-    @StateObject private var loader = CoverLoader()
-    var body: some View {
-        Group {
-            if let img = loader.image {
-                Image(uiImage: img).resizable().aspectRatio(1, contentMode: .fit)
-            } else {
-                ZStack {
-                    Rectangle().fill(Color(white: 0.16))
-                    ProgressView().progressViewStyle(.circular)
-                }
-            }
-        }
-        .onAppear { loader.load(url) }
-    }
-}
-
-@MainActor
-final class CoverLoader: ObservableObject {
-    @Published var image: UIImage?
-    private var cancellable: AnyCancellable?
-    func load(_ url: URL) {
-        cancellable = CoverCache.shared.image(for: url)
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] img in self?.image = img }
-    }
-}
-
-/// 封面 URL 直接给 AsyncImage 用（Cookie 走共享 HTTPCookieStorage）
-extension URL {
-    static func cover(_ coverId: String) -> URL? { FnApi.coverURL(coverId: coverId) }
 }
 
 // MARK: - 遥控器播放键（Siri Remote 的播放/暂停/上一首/下一首）

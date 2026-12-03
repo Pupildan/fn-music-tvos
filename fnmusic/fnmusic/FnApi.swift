@@ -7,7 +7,9 @@ import CryptoKit
 /// - authx 签名：`AUTHX_PREFIX + "_" + path + "_" + nonce + "_" + ts + "_" + payloadHash + "_" + CLIENT_KEY` 的 md5
 /// - 登录：`password-login`，密码先 sha256 再提交，换取 `music-token` 会话
 /// - 全部请求走局域网里的自家 NAS，不访问任何外部域名
-final class FnApi: NSObject, ObservableObject {
+///
+/// 纯网络层，不做 UI 绑定（会话/曲库状态由 SessionStore 暴露给界面）。
+final class FnApi: NSObject {
 
     static let shared = FnApi()
     static let apiBase = "/music/api/v1"
@@ -16,8 +18,8 @@ final class FnApi: NSObject, ObservableObject {
     private(set) var authxPrefix = ""
     private(set) var clientKey = ""
 
-    @Published private(set) var base = ""
-    @Published private(set) var token = ""
+    private(set) var base = ""
+    private(set) var token = ""
     var user = ""
     private var pass = ""            // 仅内存，用于 token 过期自动重登
     private var rememberPass = false
@@ -185,12 +187,10 @@ final class FnApi: NSObject, ObservableObject {
                 }
             }
             guard let ck = clientKey, ck.count >= 8 else { continue }
-            await MainActor.run {
-                self.authxPrefix = prefix
-                self.clientKey = ck
-                self.store.set(prefix, forKey: kPrefix)
-                self.store.set(ck, forKey: kKey)
-            }
+            self.authxPrefix = prefix
+            self.clientKey = ck
+            self.store.set(prefix, forKey: kPrefix)
+            self.store.set(ck, forKey: kKey)
             return nil
         }
         return "没能从这台 NAS 的音乐页面里取到签名常量（飞牛版本可能变了）"
@@ -226,7 +226,6 @@ final class FnApi: NSObject, ObservableObject {
                 token = tk
                 // 把 token 作为 music-token Cookie 存进共享存储，AVPlayer 播放器也能带上
                 setTokenCookie(tk)
-                await MainActor.run { self.objectWillChange.send() }
                 return nil
             }
             return obj.msg.isEmpty ? "登录失败（HTTP \((resp as? HTTPURLResponse)?.statusCode ?? 0)）" : obj.msg
