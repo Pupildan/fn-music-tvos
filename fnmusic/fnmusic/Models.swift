@@ -68,12 +68,12 @@ struct Track: Identifiable, Hashable, Decodable {
         var sz = i([AnyKey(stringValue: "size"), AnyKey(stringValue: "fileSize"), AnyKey(stringValue: "file_size")])
         // audioSpec 嵌套兜底
         if let sp = try? c.nestedContainer(keyedBy: AnyKey.self, forKey: AnyKey(stringValue: "audioSpec")) {
-            if dur == 0 { dur = (try? sp.decode(Double.self, forKey: AnyKey("duration"))) ?? 0 }
-            if fmt.isEmpty { fmt = (try? sp.decode(String.self, forKey: AnyKey("extension"))) ?? "" }
-            if br == 0 { br = (try? sp.decode(Int.self, forKey: AnyKey("bitRate"))) ?? 0 }
-            if sr == 0 { sr = (try? sp.decode(Int.self, forKey: AnyKey("sampleRate"))) ?? 0 }
-            if ch == 0 { ch = (try? sp.decode(Int.self, forKey: AnyKey("channels"))) ?? 0 }
-            if sz == 0 { sz = (try? sp.decode(Int.self, forKey: AnyKey("size"))) ?? 0 }
+            if dur == 0 { dur = (try? sp.decode(Double.self, forKey: AnyKey(stringValue: "duration"))) ?? 0 }
+            if fmt.isEmpty { fmt = (try? sp.decode(String.self, forKey: AnyKey(stringValue: "extension"))) ?? "" }
+            if br == 0 { br = (try? sp.decode(Int.self, forKey: AnyKey(stringValue: "bitRate"))) ?? 0 }
+            if sr == 0 { sr = (try? sp.decode(Int.self, forKey: AnyKey(stringValue: "sampleRate"))) ?? 0 }
+            if ch == 0 { ch = (try? sp.decode(Int.self, forKey: AnyKey(stringValue: "channels"))) ?? 0 }
+            if sz == 0 { sz = (try? sp.decode(Int.self, forKey: AnyKey(stringValue: "size"))) ?? 0 }
         }
         duration = dur; format = fmt; bitrate = br; sampleRate = sr; channels = ch; size = sz
     }
