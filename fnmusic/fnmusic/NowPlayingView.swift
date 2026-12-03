@@ -5,8 +5,6 @@ import SwiftUI
 struct NowPlayingView: View {
     @EnvironmentObject var player: PlayerManager
     @Environment(\.dismiss) var dismiss
-    @State private var scrubbing = false
-    @State private var scrubValue: Double = 0
     @FocusState private var transportFocus: Transport?
 
     enum Transport: Hashable { case prev, play, next }
@@ -74,27 +72,47 @@ struct NowPlayingView: View {
             .background(Color.black)
     }
 
-    // tvOS 上 DragGesture 不可用；用 Slider（可聚焦，靠遥控器左右键拖动）做进度条
+    // tvOS 上 Slider / DragGesture 都不可用；进度条用「可聚焦的 ±10 秒快进快退 + 只读进度条」，
+    // 这也是 Apple Music TV 端的实际交互方式（遥控器左右键步进）。
+    @FocusState private var progressFocus: ProgressCtl?
+
+    enum ProgressCtl: Hashable { case back, forward }
+
     private var progressBar: some View {
-        VStack(spacing: 6) {
-            Slider(
-                value: Binding(
-                    get: { scrubbing ? scrubValue : player.currentTime },
-                    set: { scrubValue = $0 }
-                ),
-                in: 0...(player.totalTime > 0 ? player.totalTime : 1)
-            ) { editing in
-                scrubbing = editing
-                if !editing { player.seek(to: scrubValue) }
+        VStack(spacing: 8) {
+            GeometryReader { geo in
+                let total = player.totalTime > 0 ? player.totalTime : 1
+                let frac = min(1, max(0, player.currentTime / total))
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color.white.opacity(0.25)).frame(height: 6)
+                    Capsule().fill(Color.white).frame(width: geo.size.width * frac, height: 6)
+                }
             }
-            .tint(.white)
-            HStack {
-                Text(timeText(scrubbing ? scrubValue : player.currentTime))
+            .frame(height: 6)
+            HStack(spacing: 30) {
+                Text(timeText(player.currentTime))
+                seekButton(.back, "gobackward.10", 10)
+                seekButton(.forward, "goforward.10", 10)
                 Spacer()
                 Text(timeText(player.totalTime))
             }
-            .font(.caption).foregroundColor(.white.opacity(0.6))
+            .font(.caption).foregroundColor(.white.opacity(0.75))
         }
+    }
+
+    private func seekButton(_ ctl: ProgressCtl, _ icon: String, _ secs: Double) -> some View {
+        Button {
+            player.seekBy(ctl == .back ? -secs : secs)
+        } label: {
+            Image(systemName: icon)
+                .font(.system(size: 26))
+                .foregroundColor(progressFocus == ctl ? .white : .white.opacity(0.8))
+                .padding(12)
+                .background(Circle().fill(progressFocus == ctl ? Color.white.opacity(0.22) : Color.white.opacity(0.08)))
+                .scaleEffect(progressFocus == ctl ? 1.1 : 1)
+        }
+        .buttonStyle(.plain)
+        .focused($progressFocus, equals: ctl)
     }
 
     private var transport: some View {
@@ -157,7 +175,7 @@ struct LyricsPane: View {
                     }
                     .padding(.vertical, 260)
                 }
-                .onChange(of: currentIndex) { idx in
+                .onChange(of: currentIndex) { _, idx in
                     guard idx >= 0 else { return }
                     withAnimation(.easeInOut(duration: 0.3)) { proxy.scrollTo(idx, anchor: .center) }
                 }
