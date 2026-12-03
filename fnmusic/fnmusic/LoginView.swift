@@ -35,7 +35,6 @@ struct LoginView: View {
                 Toggle(isOn: $remember) {
                     Text("记住密码（下次开机自动登录）").font(.subheadline)
                 }
-                .toggleStyle(.switch)
                 .padding(.horizontal, 4)
 
                 if let err = session.loginError {

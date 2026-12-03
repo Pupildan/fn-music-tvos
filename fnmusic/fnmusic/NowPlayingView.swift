@@ -74,26 +74,20 @@ struct NowPlayingView: View {
             .background(Color.black)
     }
 
+    // tvOS 上 DragGesture 不可用；用 Slider（可聚焦，靠遥控器左右键拖动）做进度条
     private var progressBar: some View {
         VStack(spacing: 6) {
-            GeometryReader { geo in
-                let total = player.totalTime > 0 ? player.totalTime : 1
-                let value = scrubbing ? scrubValue : player.currentTime
-                ZStack(alignment: .leading) {
-                    Capsule().fill(Color.white.opacity(0.25)).frame(height: 6)
-                    Capsule().fill(Color.white).frame(width: geo.size.width * min(1, value / total), height: 6)
-                }
-                .gesture(
-                    DragGesture(minimumDistance: 0).onChanged { g in
-                        scrubbing = true
-                        scrubValue = max(0, min(total, g.location.x / geo.size.width * total))
-                    }.onEnded { _ in
-                        player.seek(to: scrubValue)
-                        scrubbing = false
-                    }
-                )
+            Slider(
+                value: Binding(
+                    get: { scrubbing ? scrubValue : player.currentTime },
+                    set: { scrubValue = $0 }
+                ),
+                in: 0...(player.totalTime > 0 ? player.totalTime : 1)
+            ) { editing in
+                scrubbing = editing
+                if !editing { player.seek(to: scrubValue) }
             }
-            .frame(height: 6)
+            .tint(.white)
             HStack {
                 Text(timeText(scrubbing ? scrubValue : player.currentTime))
                 Spacer()
