@@ -18,7 +18,8 @@ final class CoverCache: ObservableObject {
         let task = Task<UIImage?, Never> {
             var req = URLRequest(url: url)
             req.setValue("fnmusic-tvos/1.0", forHTTPHeaderField: "User-Agent")
-            if let token = FnApi.shared.token, !token.isEmpty {
+            let token = FnApi.shared.token
+            if !token.isEmpty {
                 req.setValue("music-token=\(FnApi.enc(token))", forHTTPHeaderField: "Cookie")
             }
             guard let (data, resp) = try? await URLSession.shared.data(for: req),

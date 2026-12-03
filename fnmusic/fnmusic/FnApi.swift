@@ -24,7 +24,7 @@ final class FnApi: NSObject {
     private var pass = ""            // 仅内存，用于 token 过期自动重登
     private var rememberPass = false
 
-    private let rnd = SystemRandomNumberGenerator()
+    private var rnd = SystemRandomNumberGenerator()
     private let session: URLSession
     private let decoder = JSONDecoder()
 
@@ -177,7 +177,7 @@ final class FnApi: NSObject {
                   let js = String(data: jd, encoding: .utf8), js.contains("authx") else { continue }
             guard let m = firstMatch(of: "\\[`([^`]{12,80})`,[^\\[\\]]{0,80}?\\]\\.join\\(`_`\\)", in: js) else { continue }
             let prefix = m[1]
-            var clientKey: String? = firstMatch(of: "[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}", in: js)
+            var clientKey = firstMatch(of: "[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}", in: js)?[0]
             if clientKey == nil {   // 异或混淆：new Uint8Array([...]) … ^185
                 if let x = firstMatch(of: "new Uint8Array\\(\\[([0-9,\\s]+)\\]\\)([\\s\\S]{0,200}?)\\^(\\d{1,3})", in: js) {
                     let key = Int(x[3]) ?? 0
@@ -411,7 +411,8 @@ final class TrustAllDelegate: NSObject, URLSessionDelegate {
     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
                     newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
         var r = request
-        if let token = FnApi.shared.token, !token.isEmpty {
+        let token = FnApi.shared.token
+        if !token.isEmpty {
             r.setValue("music-token=\(FnApi.enc(token))", forHTTPHeaderField: "Cookie")
             r.setValue(FnApi.shared.currentAuthx(for: request), forHTTPHeaderField: "authx")
         }
