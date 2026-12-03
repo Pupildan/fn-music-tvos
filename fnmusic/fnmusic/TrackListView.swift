@@ -1,19 +1,5 @@
 import SwiftUI
 
-/// 自定义 tvOS 卡片按钮样式：聚焦时提亮（Apple Music 的手感）
-struct CardButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
-            .brightness(configuration.isFocused ? 0.12 : 0)
-    }
-}
-
-extension ButtonStyle where Self == CardButtonStyle {
-    /// `.buttonStyle(.card)` —— 封面卡片统一手感
-    static var card: CardButtonStyle { CardButtonStyle() }
-}
-
 /// 专辑/歌手/歌单详情：一列歌曲，点 OK 播放整张
 struct TrackListView: View {
     @EnvironmentObject var session: SessionStore

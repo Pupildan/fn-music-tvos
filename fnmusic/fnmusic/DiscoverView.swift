@@ -59,10 +59,10 @@ struct DiscoverView: View {
 
 /// tvOS 上用原生焦点引擎：Button 自带焦点，`\.isFocused` 反映是否高亮。
 /// 卡片本体不带点击，靠外层 Button/NavigationLink 驱动。
-struct CardBase<Content: View>: View {
+struct CardBase: View {
     @Environment(\.isFocused) var focused
     var width: CGFloat
-    @ViewBuilder var cover: Content
+    var cover: CoverImage
     var title: String
     var subtitle: String
 
@@ -101,10 +101,9 @@ struct TrackCard: View {
             CardBase(width: width,
                      cover: CoverImage(coverId: track.coverId, cornerRadius: 10),
                      title: showTitle ? track.title : "",
-                     subtitle: showTitle ? track.artist : "") {
-            }
+                     subtitle: showTitle ? track.artist : "")
         }
-        .buttonStyle(.card)
+        .buttonStyle(.plain)
     }
     private func play() {
         player.play(track, in: session.tracks.isEmpty ? [track] : session.tracks)
@@ -131,10 +130,9 @@ struct DetailCard: View {
         } label: {
             CardBase(width: width,
                      cover: CoverImage(coverId: coverId, cornerRadius: cornerRadius),
-                     title: name, subtitle: subtitle) {
-            }
+                     title: name, subtitle: subtitle)
         }
-        .buttonStyle(.card)
+        .buttonStyle(.plain)
         .background(
             NavigationLink(isActive: $pushed) {
                 TrackListView(title: name, subtitle: subtitle, tracks: detail, loadingKind: kind, guid: guid)

@@ -112,7 +112,7 @@ struct RootView: View {
             .background(Color(white: 0.08))
             .scaleEffect(playerBarFocused ? 1.02 : 1)
         }
-        .buttonStyle(.card)
+        .buttonStyle(.plain)
         .focused($playerBarFocused)
     }
 }
