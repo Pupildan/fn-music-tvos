@@ -1,0 +1,306 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B1000101AAB01AA010000001 /* fnmusicApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA010000001; };
+		B1000101AAB01AA010000002 /* FnApi.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA010000002; };
+		B1000101AAB01AA010000003 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA010000003; };
+		B1000101AAB01AA010000004 /* PlayerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA010000004; };
+		B1000101AAB01AA010000005 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA010000005; };
+		B1000101AAB01AA010000006 /* UIHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA010000006; };
+		B1000101AAB01AA010000007 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA010000007; };
+		B1000101AAB01AA010000008 /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA010000008; };
+		B1000101AAB01AA010000009 /* TrackListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA010000009; };
+		B1000101AAB01AA01000000A /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA01000000A; };
+		B1000101AAB01AA01000000B /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA01000000B; };
+		B1000101AAB01AA01000000C /* NowPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA01000000C; };
+		B1000101AAB01AA01000000D /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA01000000D; };
+		B1000101AAB01AA01000000E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1000201AAB01AA01000000E; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B1000201AAB01AA010000001 /* fnmusicApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = fnmusicApp.swift; sourceTree = "<group>"; };
+		B1000201AAB01AA010000002 /* FnApi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FnApi.swift; sourceTree = "<group>"; };
+		B1000201AAB01AA010000003 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		B1000201AAB01AA010000004 /* PlayerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerManager.swift; sourceTree = "<group>"; };
+		B1000201AAB01AA010000005 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		B1000201AAB01AA010000006 /* UIHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIHelpers.swift; sourceTree = "<group>"; };
+		B1000201AAB01AA010000007 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		B1000201AAB01AA010000008 /* DiscoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverView.swift; sourceTree = "<group>"; };
+		B1000201AAB01AA010000009 /* TrackListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackListView.swift; sourceTree = "<group>"; };
+		B1000201AAB01AA01000000A /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		B1000201AAB01AA01000000B /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		B1000201AAB01AA01000000C /* NowPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingView.swift; sourceTree = "<group>"; };
+		B1000201AAB01AA01000000D /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		B1000201AAB01AA01000000E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B1000301AAB01AA010000001 /* fnmusic.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fnmusic.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		B1000401AAB01AA010000001 = {
+			isa = PBXGroup;
+			children = (
+				B1000401AAB01AA010000002 /* fnmusic */,
+				B1000401AAB01AA010000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B1000401AAB01AA010000002 /* fnmusic */ = {
+			isa = PBXGroup;
+			children = (
+				B1000201AAB01AA010000001,
+				B1000201AAB01AA010000002,
+				B1000201AAB01AA010000003,
+				B1000201AAB01AA010000004,
+				B1000201AAB01AA010000005,
+				B1000201AAB01AA010000006,
+				B1000201AAB01AA010000007,
+				B1000201AAB01AA010000008,
+				B1000201AAB01AA010000009,
+				B1000201AAB01AA01000000A,
+				B1000201AAB01AA01000000B,
+				B1000201AAB01AA01000000C,
+				B1000201AAB01AA01000000D,
+				B1000201AAB01AA01000000E,
+			);
+			path = fnmusic;
+			sourceTree = "<group>";
+		};
+		B1000401AAB01AA010000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B1000301AAB01AA010000001 /* fnmusic.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B1000501AAB01AA010000001 /* fnmusic */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1000701AAB01AA010000004 /* Build configuration list for PBXNativeTarget "fnmusic" */;
+			buildPhases = (
+				B1000601AAB01AA010000001 /* Sources */,
+				B1000601AAB01AA010000002 /* Frameworks */,
+				B1000601AAB01AA010000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = fnmusic;
+			productName = fnmusic;
+			productReference = B1000301AAB01AA010000001 /* fnmusic.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B1000801AAB01AA010000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					B1000501AAB01AA010000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = B1000701AAB01AA010000003 /* Build configuration list for PBXProject "fnmusic" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = B1000401AAB01AA010000001;
+			productRefGroup = B1000401AAB01AA010000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B1000501AAB01AA010000001 /* fnmusic */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B1000601AAB01AA010000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1000101AAB01AA01000000E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B1000601AAB01AA010000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1000101AAB01AA010000001,
+				B1000101AAB01AA010000002,
+				B1000101AAB01AA010000003,
+				B1000101AAB01AA010000004,
+				B1000101AAB01AA010000005,
+				B1000101AAB01AA010000006,
+				B1000101AAB01AA010000007,
+				B1000101AAB01AA010000008,
+				B1000101AAB01AA010000009,
+				B1000101AAB01AA01000000A,
+				B1000101AAB01AA01000000B,
+				B1000101AAB01AA01000000C,
+				B1000101AAB01AA01000000D,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B1000601AAB01AA010000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B1000701AAB01AA010000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = appletvos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		B1000701AAB01AA010000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = appletvos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B1000701AAB01AA010000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "飞牛音乐";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pupildan.fnmusic.tvos;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEAM_ID = "";
+			};
+			name = Debug;
+		};
+		B1000701AAB01AA010000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "飞牛音乐";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pupildan.fnmusic.tvos;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEAM_ID = "";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B1000701AAB01AA010000003 /* Build configuration list for PBXProject "fnmusic" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1000701AAB01AA010000001 /* Debug */,
+				B1000701AAB01AA010000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B1000701AAB01AA010000004 /* Build configuration list for PBXNativeTarget "fnmusic" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1000701AAB01AA010000005 /* Debug */,
+				B1000701AAB01AA010000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = B1000801AAB01AA010000001 /* Project object */;
+}

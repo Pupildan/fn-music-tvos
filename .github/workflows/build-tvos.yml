@@ -1,0 +1,62 @@
+name: Build tvOS
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          ls /Applications | grep -i xcode || true
+          sudo xcode-select -s /Applications/Xcode_16.2.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version
+          xcrun --sdk appletvos --show-sdk-path
+
+      - name: Resolve project
+        run: |
+          xcodebuild -list -project fnmusic.xcodeproj
+
+      - name: Build archive (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project fnmusic.xcodeproj \
+            -scheme fnmusic \
+            -destination 'generic/platform=tvOS' \
+            -archivePath build/fnmusic.xcarchive \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            ASSETCATALOG_COMPILER_SKIP_APP_STORE_DEPLOYMENT=YES \
+            | tee build/build.log | xcpretty || true
+          echo "---- exit: ${PIPESTATUS[0]} ----"
+          test -d build/fnmusic.xcarchive || { echo "archive not produced"; tail -60 build/build.log; exit 1; }
+
+      - name: Package unsigned ipa
+        run: |
+          APP=$(find build/fnmusic.xcarchive/Products/Applications -maxdepth 1 -name '*.app' | head -1)
+          echo "APP=$APP"
+          test -n "$APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry fnmusic-tvos-unsigned.ipa Payload
+          ls -la fnmusic-tvos-unsigned.ipa
+          unzip -l fnmusic-tvos-unsigned.ipa | head -20
+
+      - name: Upload ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fnmusic-tvos-unsigned
+          path: fnmusic-tvos-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
