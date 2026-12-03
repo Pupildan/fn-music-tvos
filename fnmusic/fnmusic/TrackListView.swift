@@ -9,6 +9,11 @@ struct CardButtonStyle: ButtonStyle {
     }
 }
 
+extension ButtonStyle where Self == CardButtonStyle {
+    /// `.buttonStyle(.card)` —— 封面卡片统一手感
+    static var card: CardButtonStyle { CardButtonStyle() }
+}
+
 /// 专辑/歌手/歌单详情：一列歌曲，点 OK 播放整张
 struct TrackListView: View {
     @EnvironmentObject var session: SessionStore

@@ -68,7 +68,7 @@
 				B1000201AAB01AA01000000D,
 				B1000201AAB01AA01000000E,
 			);
-			path = fnmusic;
+			path = fnmusic/fnmusic;
 			sourceTree = "<group>";
 		};
 		B1000401AAB01AA010000003 /* Products */ = {
